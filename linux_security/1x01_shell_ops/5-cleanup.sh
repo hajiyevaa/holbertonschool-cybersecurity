@@ -1,5 +1,5 @@
 #!/bin/bash
-for i in $(cat $1)
+while read -r i
 do
 	if (id $i &> /dev/null); then
 		usermod -L $i
@@ -7,4 +7,4 @@ do
 	else
 		echo "User $i not found"
 	fi
-done
+done < $1
